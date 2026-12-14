@@ -40,6 +40,7 @@ const STAT_LABELS = {
  */
 function formatNumber(id) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatNumber ».
+  return ('00' + id).slice(-3);
 }
 
 /**
@@ -62,6 +63,7 @@ function formatNumber(id) {
  */
 function getFrenchName(names) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getFrenchName ».
+  
 }
 
 /**
@@ -87,6 +89,7 @@ function getFrenchName(names) {
  */
 function getImage(sprites) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getImage ».
+  
 }
 
 // ---------- ★★ Une fonction par champ, puis l'assemblage ----------
@@ -107,6 +110,7 @@ function getImage(sprites) {
  */
 function formatHeight(decimeters) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+ 
 }
 
 /**
@@ -125,6 +129,7 @@ function formatHeight(decimeters) {
  */
 function formatWeight(hectograms) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
+
 }
 
 /**
@@ -153,6 +158,7 @@ function formatWeight(hectograms) {
  */
 function getDescription(descriptions) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getDescription ».
+ 
 }
 
 /**
