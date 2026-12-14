@@ -63,7 +63,8 @@ function formatNumber(id) {
  */
 function getFrenchName(names) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getFrenchName ».
-  
+  const french = names.find((entry) => entry.language === 'fr');
+  return french ? french.name : '';
 }
 
 /**
@@ -89,7 +90,7 @@ function getFrenchName(names) {
  */
 function getImage(sprites) {
   // TODO ★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getImage ».
-  
+  return sprites.other['official-artwork'].front_default;
 }
 
 // ---------- ★★ Une fonction par champ, puis l'assemblage ----------
@@ -110,7 +111,8 @@ function getImage(sprites) {
  */
 function formatHeight(decimeters) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
- 
+  const meters = decimeters/10;
+  return `${meters.toLocaleString('fr-FR', { minimumFractionDigits: 1 })} m`;
 }
 
 /**
@@ -129,7 +131,8 @@ function formatHeight(decimeters) {
  */
 function formatWeight(hectograms) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « formatHeight et formatWeight ».
-
+const kilograms = hectograms/10;
+  return `${kilograms.toLocaleString('fr-FR', { minimumFractionDigits: 1 })} kg`;
 }
 
 /**
@@ -158,7 +161,12 @@ function formatWeight(hectograms) {
  */
 function getDescription(descriptions) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getDescription ».
- 
+  const frenchDescriptions = descriptions.filter((description) => description.language === 'fr');
+  if (frenchDescriptions.length === 0) {
+    return '';
+  }
+  const latest = frenchDescriptions.at(-1);
+  return latest.flavor_text.replace(/\s+/g, ' ').trim();
 }
 
 /**
@@ -186,6 +194,10 @@ function getDescription(descriptions) {
  */
 function getTypes(rawTypes, typesList) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getTypes et getAbilities ».
+    return rawTypes.map((rawType) => {
+    const type = typesList.find((item) => item.name === rawType.type);
+    return { key: rawType.type, label: type.names.fr };
+  });
 }
 
 /**
@@ -214,6 +226,10 @@ function getTypes(rawTypes, typesList) {
  */
 function getAbilities(rawAbilities, abilitiesList) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getTypes et getAbilities ».
+  return rawAbilities.map((rawAbility) => {
+  const ability = abilitiesList.find((item) => item.name === rawAbility.ability);
+  return ability.names.fr;
+});
 }
 
 /**
@@ -244,6 +260,11 @@ function getAbilities(rawAbilities, abilitiesList) {
  */
 function getStats(rawStats) {
   // TODO ★★ À toi de jouer. Pourquoi et indices : page de l'étape 1, section « getStats ».
+  return rawStats.map((rawStat) => ({
+  key: rawStat.stat,
+  label: STAT_LABELS[rawStat.stat],
+  value: rawStat.base_stat,
+}));
 }
 
 /**
