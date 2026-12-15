@@ -151,6 +151,14 @@ function updateTeamButton(pokemon) {
 function renderTeam() {
   // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 3, section « renderTeam ».
   // TODO ★★★ Les emplacements de « Mon équipe » : voir la spécification au-dessus de cette fonction. Indices : page de l'étape 3, section « Les emplacements ».
+  document.querySelector('#team-count').textContent = team.length;
+  document.querySelector('#team-count-badge').textContent = team.length;
+
+  for (const card of document.querySelectorAll('.card')) {
+    card.classList.toggle('card-in-team', isInTeam(Number(card.dataset.id)));
+  }
+
+  document.querySelector('#team-form button').disabled = team.length === 0;
 }
 
 /**
