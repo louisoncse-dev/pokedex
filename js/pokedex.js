@@ -106,7 +106,32 @@ function normalize(text) {
  */
 function getVisiblePokemons() {
   // TODO ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 2, section « getVisiblePokemons ».
-  return allPokemons;
+   // 1. Ce que l'utilisateur a tapé, dans le même format que nos noms.
+ const query = normalize(criteria.query.trim());
+
+ // 2. Rien de tapé : on garde tout. Sinon, on garde ceux dont le nom contient la recherche.
+ let visible;
+ if (query === '') {
+   visible = allPokemons;
+ } else {
+   visible = allPokemons.filter((pokemon) => {
+     const nameMatches = normalize(pokemon.name).includes(query);
+     // Bonus : "25", "025" ou "#025" trouvent aussi Pikachu par son numéro.
+     const numberMatches = pokemon.number.includes(query.replace(/^#/, '').padStart(3, '0'));
+     return nameMatches || numberMatches;
+   });
+ }
+
+ // 3. Une copie, pour que le tri ne change pas l'ordre de allPokemons.
+ const sorted = visible.slice();
+
+ // 4. Le tri, selon le critère choisi.
+ if (criteria.sort === 'name') {
+   sorted.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+ } else {
+   sorted.sort((a, b) => a.id - b.id);
+ }
+ return sorted;
 }
 
 /** Fourni : affiche la liste selon les critères actuels. */
