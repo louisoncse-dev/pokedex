@@ -143,5 +143,16 @@ foreach ($db->query($sql) as $row) {
 function findPokemon(PDO $db, int $id): ?array
 {
     // TODO 4 ★★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « TODO 4 ».
-    return null;
+    $statement = $db->prepare('SELECT * FROM pokemon WHERE id = :id');
+    $statement->execute(['id' => $id]);
+    $row = $statement->fetch(); // une ligne, ou false s'il n'y en a pas
+
+    if ($row === false) {
+        return null;
+    }
+
+    $types = findTypesById($db)[$id] ?? [];
+    $abilities = findAbilitiesById($db)[$id] ?? [];
+
+    return toPokemon($row, $types, $abilities);
 }
