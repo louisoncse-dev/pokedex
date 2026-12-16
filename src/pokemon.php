@@ -96,11 +96,10 @@ function findAllPokemons(PDO $db): array
     $abilitiesById = findAbilitiesById($db);
 
     $pokemons = [];
-
+    // Une ligne par Pokémon, transformée en Pokémon propre avec ses types et ses capacités.
     foreach ($db->query('SELECT * FROM pokemon ORDER BY id') as $row) {
         $pokemons[] = toPokemon($row, $typesById[$row['id']] ?? [], $abilitiesById[$row['id']] ?? []);
     }
-    // TODO 2 ★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « TODO 2 ».
     return $pokemons;
 }
 
@@ -117,15 +116,13 @@ function findAllPokemons(PDO $db): array
 function findTypesById(PDO $db): array
 {
     $typesById = [];
-
     $sql = 'SELECT pt.pokemon_id, t.type_key, t.label
-        FROM pokemon_type pt
-        JOIN type t ON t.type_key = pt.type_key
-        ORDER BY pt.pokemon_id, pt.slot';
-foreach ($db->query($sql) as $row) {
-    $typesById[$row['pokemon_id']][] = ['key' => $row['type_key'], 'label' => $row['label']];
-}
-    // TODO 3 ★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « TODO 3 ».
+            FROM pokemon_type pt
+            JOIN type t ON t.type_key = pt.type_key
+            ORDER BY pt.pokemon_id, pt.slot';
+    foreach ($db->query($sql) as $row) {
+        $typesById[$row['pokemon_id']][] = ['key' => $row['type_key'], 'label' => $row['label']];
+    }
     return $typesById;
 }
 
@@ -142,17 +139,13 @@ foreach ($db->query($sql) as $row) {
  */
 function findPokemon(PDO $db, int $id): ?array
 {
-    // TODO 4 ★★★ À toi de jouer. Pourquoi, découpage et indices : page de l'étape 5, section « TODO 4 ».
+    // Une requête préparée : l'id vient de l'utilisateur, il ne va jamais dans le texte du SQL.
     $statement = $db->prepare('SELECT * FROM pokemon WHERE id = :id');
     $statement->execute(['id' => $id]);
-    $row = $statement->fetch(); // une ligne, ou false s'il n'y en a pas
-
+    $row = $statement->fetch();
     if ($row === false) {
         return null;
     }
-
-    $types = findTypesById($db)[$id] ?? [];
-    $abilities = findAbilitiesById($db)[$id] ?? [];
-
-    return toPokemon($row, $types, $abilities);
+    // Simple plutôt qu'optimal : les types et les capacités de tous les Pokémon, puis on garde les siens.
+    return toPokemon($row, findTypesById($db)[$id] ?? [], findAbilitiesById($db)[$id] ?? []);
 }
